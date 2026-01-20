@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Audio / outputs (evita file pesanti nel repo)
+*.wav
+*.mp3
+*.m4a
+
+# OS / editor
+.DS_Store
+.vscode/

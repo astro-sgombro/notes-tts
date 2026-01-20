@@ -1,0 +1,36 @@
+# Local Meeting Notes Walkthrough
+
+I have implemented a local, offline meeting recording and transcription system.
+
+## Changes
+- Created [record.py](file:///C:/Users/Diego%20Zandon%C3%A0/.gemini/antigravity/scratch/local_meeting_notes/record.py): Records microphone and system audio (loopback), mixes them to mono, and saves as `recording.wav`.
+- Created [transcribe.py](file:///C:/Users/Diego%20Zandon%C3%A0/.gemini/antigravity/scratch/local_meeting_notes/transcribe.py): Uses `faster-whisper` (small model) to transcribe the audio, cleans up the text (removing fillers), and formats it into single-line sentences.
+- Created [README.txt](file:///C:/Users/Diego%20Zandon%C3%A0/.gemini/antigravity/scratch/local_meeting_notes/README.txt): Instructions for use.
+- Created [requirements.txt](file:///C:/Users/Diego%20Zandon%C3%A0/.gemini/antigravity/scratch/local_meeting_notes/requirements.txt): Dependencies.
+
+## Verification
+To verify the system functions correctly:
+
+1.  **Install Dependencies**:
+    ```powershell
+    pip install -r requirements.txt
+    ```
+
+2.  **Record Audio**:
+    - Run `python record.py`.
+    - Select your Microphone device ID.
+    - Select your System Loopback device ID (look for "WASAPI" and "Loopback" or speakers).
+    - Speak while playing a video on YouTube.
+    - Press `Ctrl+C` to stop.
+    - Verify `recording.wav` exists and plays both audios mixed.
+
+3.  **Transcribe**:
+    - Run `python transcribe.py`.
+    - Wait for model loading and processing.
+    - Verify `transcript.txt` is created.
+
+4.  **Check Formatting**:
+    - Open `transcript.txt`.
+    - Ensure lines are ~120 chars max.
+    - Ensure fillers like "ehm" are removed.
+    - Ensure one sentence per line.
